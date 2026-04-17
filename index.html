@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Experiment File Viewer</title>
+
+<style>
+    body {
+        background: black;
+        color: #00ff88;
+        font-family: monospace;
+        padding: 20px;
+    }
+
+    #output {
+        white-space: pre-wrap;
+        word-break: break-all;
+        line-height: 1.4;
+    }
+</style>
+</head>
+
+<body>
+
+<div id="output"></div>
+
+<script>
+const text = `[EXPERIMENT FILE]
+
+SUBJECT: SHE
+ROLE: OBSERVER
+
+STATUS:
+- engagement: active
+- emotional bias: disabled
+- pattern recognition: high
+
+RESULT:
+the outcome was identified before initiation.
+
+POV: she knew the outcome before the experiment started.`;
+
+// convert text → binary
+function toBinary(str) {
+    return str.split('')
+        .map(c => c.charCodeAt(0).toString(2).padStart(8,'0'))
+        .join(' ');
+}
+
+const binary = toBinary(text);
+
+let i = 0;
+const speed = 1; // lower = faster, higher = slower
+
+function typeBinary() {
+    if (i < binary.length) {
+        document.getElementById("output").innerText += binary[i];
+        i++;
+
+        // small randomness makes it feel more "live transmission"
+        const delay = Math.random() * 5 + speed;
+
+        setTimeout(typeBinary, delay);
+    }
+}
+
+typeBinary();
+</script>
+
+</body>
+</html>
